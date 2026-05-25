@@ -2,44 +2,60 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Welcome to coplaner, an unofficial web application that helps Carleton University students in generating conflict-free timetables.">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="description" content="coplaner has moved! Check out the redesigned v2 for Carleton University students.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>coplaner</title>
-    <link href="/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <meta http-equiv="refresh" content="60;url=https://coplaner.tunauygun.me">
+    <title>coplaner has moved</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="/css/gradient.css" rel="stylesheet" >
 </head>
-<body class="container gradient-background">
+<body class="container gradient-background d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-md">
         <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="/">coplaner</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
-                <div class="navbar-nav">
-                    <a class="nav-link active mx-3" aria-current="page" href="/">Home</a>
-                    <a class="nav-link mx-3" href="/select">Generate</a>
-                    <a class="nav-link mx-3" href="/about">About</a>
-                    <a class="nav-link mx-3" href="/contact">Contact</a>
-                </div>
-            </div>
+            <a class="navbar-brand fw-bold" href="#">coplaner</a>
         </div>
     </nav>
 
-    <section class="m-auto py-5 text-center centered">
-            <div class="col-lg-6 col-md-8 mx-auto">
-                <h1 class="fw-bold mb-4">Generate Timetables</h1>
-                <p class="h5">An automatic timetable generator for Carleton University students<br>for the <%= academicYear %> academic year.</p>
-                <a href="/select" class="btn btn-dark mx-1 mt-5 w-25">Start</a>
-            </div>
+    <section class="m-auto py-5 text-center centered my-auto">
+        <div class="col-lg-6 col-md-8 mx-auto">
+            <span class="badge bg-dark mb-3 px-3 py-2 text-uppercase tracking-wider">Version 2.0 Released</span>
+            
+            <h1 class="fw-bold mb-4">We've Moved & Redesigned!</h1>
+            <p class="h5 mb-2">coplaner is updated and completely redesigned to give you a faster, sleeker timetable building experience.</p>
+            
+            <p class="text-muted small mb-5">
+                Redirecting you automatically in <span id="countdown" class="fw-bold text-dark">60</span> seconds...
+            </p>
+            
+            <a href="https://coplaner.tunauygun.me" class="btn btn-dark px-4 py-2 w-50 fw-bold">
+                Go to coplaner v2 Now
+            </a>
+        </div>
     </section>
 
-    <footer class="footer mx-5 my-4 fixed-bottom text-center">
+    <footer class="footer mx-5 my-4 text-center mt-auto">
         &copy; <%=new Date().getFullYear()%> coplaner
     </footer>
 
-    <script src="/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+    <script src="/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <script>
+        // CONFIGURATION: Put your new web address here
+        const NEW_DOMAIN = "https://coplaner.tunauygun.me"; 
+        let timeLeft = 60; 
+
+        const countdownElement = document.getElementById('countdown');
+
+        const downloadTimer = setInterval(() => {
+            timeLeft--;
+            countdownElement.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(downloadTimer);
+                window.location.href = NEW_DOMAIN;
+            }
+        }, 1000);
+    </script>
 </body>
 </html>
